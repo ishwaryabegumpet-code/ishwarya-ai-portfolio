@@ -11,7 +11,7 @@
 window.PORTFOLIO_CONFIG = {
   // Points to the live Google Cloud Run backend by default.
   // Replace with your Render backend URL if you later deploy backend/ to Render.
-  DEPLOYED_BACKEND_URL: "",
+  DEPLOYED_BACKEND_URL: "https://ishwarya-portfolio-233656717083.asia-southeast1.run.app",
   FALLBACK_GITHUB_PAGES_BACKEND_URL: "https://ishwarya-portfolio-233656717083.asia-southeast1.run.app",
   LOCAL_BACKEND_PORT: 5000,
   RESUME_PDF_PATH: "./public/FINAL RESUME.pdf",
