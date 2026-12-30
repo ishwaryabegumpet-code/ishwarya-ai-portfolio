@@ -32,7 +32,7 @@ jobs:
         run: ruff check ci_demo tests
 
       - name: Run automated tests
-        run: pytest -q --junitxml=test-results.xml
+        run: python -m pytest -q --junitxml=test-results.xml
 
       - name: Upload test report
         if: always()
