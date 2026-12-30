@@ -1,0 +1,40 @@
+# Environments & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+.Python
+*.egg-info/
+
+# Vector stores & runtime uploads
+backend/data/
+*.sqlite3
+chroma_db/
+chatbot_db/
+tmp_uploads/
+
+# Original cloned repos (clean source copies live in backend/original_sources/)
+repos/
+
+# Cloud Run local vendored wheels & local project binding (Render installs from requirements.txt)
+vendor/
+.firebaserc
+
+# Node / Build artifacts
+node_modules/
+dist/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

@@ -1,0 +1,18 @@
+# Dependencies for the unified portfolio Python backend
+# Includes real dependencies inspected across all 6 Python repositories.
+# Note: Original LLM_JSON_Extractor/requirements.txt had a typo "python-dotenvs"
+# and RAG_Document_Assistant/requirements.txt was empty; fixed here for deployability.
+Flask==3.1.1
+flask-cors>=5.0.0
+python-dotenv==1.1.1
+requests==2.32.4
+gunicorn==23.0.0
+pypdf>=5.0.0
+pydantic>=2.0.0
+google-genai>=1.0.0
+ddgs>=9.0.0
+langchain-text-splitters>=0.3.0
+# Optional heavy vector DB (original RAG_Document_Assistant & Streamlit_AI_Chatbot use ChromaDB).
+# If installing on a constrained Render Free tier (512MB RAM), the adapter supports ChromaDB
+# when installed and reports a clear error if unavailable.
+# chromadb>=0.6.0

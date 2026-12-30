@@ -1,0 +1,21 @@
+# Render Blueprint for Ishwarya Begumpet's AI & ML Portfolio Backend
+# Connect this GitHub repository in Render -> Blueprints to deploy the Python API.
+# Host the static `frontend/` directory separately on GitHub Pages (or Render Static Site).
+
+services:
+  - type: web
+    name: ishwarya-portfolio-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.16
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: ALLOWED_ORIGINS
+        value: https://ishwaryabegumpet-code.github.io

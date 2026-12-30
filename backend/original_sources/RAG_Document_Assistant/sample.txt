@@ -1,0 +1,19 @@
+Python is a high-level programming language.
+
+Python supports object-oriented programming,
+procedural programming and functional programming.
+
+A variable is a named storage location used
+to store data.
+
+A function is a reusable block of code.
+
+A loop is used to repeat a set of instructions.
+
+Artificial Intelligence is a field of computer
+science that enables machines to perform tasks
+that normally require human intelligence.
+
+Machine Learning is a subset of Artificial
+Intelligence that allows computers to learn
+from data.
