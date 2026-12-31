@@ -1,0 +1,14 @@
+# Dependencies for the unified portfolio Python backend
+Flask==3.1.1
+flask-cors>=5.0.0
+python-dotenv==1.1.1
+requests==2.32.4
+gunicorn==23.0.0
+pypdf>=5.0.0
+pydantic>=2.0.0
+google-genai>=1.0.0
+ddgs>=9.0.0
+langchain-text-splitters>=0.3.0
+psycopg[binary]==3.2.9
+# Optional heavy vector DB (not required for Docker Compose).
+# chromadb>=0.6.0
