@@ -16,3 +16,4 @@ langchain-text-splitters>=0.3.0
 # If installing on a constrained Render Free tier (512MB RAM), the adapter supports ChromaDB
 # when installed and reports a clear error if unavailable.
 # chromadb>=0.6.0
+psycopg[binary]==3.2.9
