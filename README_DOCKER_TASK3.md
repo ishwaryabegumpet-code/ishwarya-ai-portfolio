@@ -1,67 +1,54 @@
 # EdVyro Task 3 — Docker Containerisation
 
-This setup runs the existing Flask portfolio backend and PostgreSQL together with Docker Compose.
+This project uses Docker Compose to run the Flask portfolio backend and a PostgreSQL database as separate services.
 
 ## Requirements
-- Docker Desktop (Windows/macOS) or Docker Engine + Docker Compose plugin (Linux).
-- No local Python or PostgreSQL installation is needed.
+- Docker Desktop or Docker Engine with Docker Compose.
+- No local Python or PostgreSQL installation is required.
 
-## Run
+## Run the application
 
 1. Copy `.env.example` to `.env`.
-2. Change `POSTGRES_PASSWORD` in `.env`. Add `GEMINI_API_KEY` only if you want Gemini-powered project features.
-3. From the repository root, run:
+2. Change the PostgreSQL password in `.env`.
+3. Add your Gemini API key if required.
+4. Run:
 
 ```bash
 docker compose up --build -d
-```
 
-4. Open:
-   - Portfolio/API: http://localhost:5000
-   - Health check: http://localhost:5000/api/health
+3. Keep `5. Open:` below those backticks.
 
-Check containers and logs:
+This closes the code block correctly.
 
-```bash
+Then tap the green **Commit changes…** button and confirm the commit.
+
+Tell me **Done** after committing.
+5. Open:
+- Application: http://localhost:5000
+- Health check: http://localhost:5000/api/health
+
+## Useful commands
+
+Check services:
 docker compose ps
+
+View application logs:
 docker compose logs -f app
+
+View database logs:
 docker compose logs -f db
-```
 
-Stop containers (keeps database data):
-
-```bash
+Stop services:
 docker compose down
-```
 
-Stop and delete the database volume (permanently deletes stored uploads):
+## Database configuration
 
-```bash
-docker compose down -v
-```
+Docker Compose starts a PostgreSQL 17 database service and passes its connection URL through DATABASE_URL.
 
-## Database persistence
+A Python database connection helper is provided in backend/database.py.
 
-The Flask agent's TXT/MD/CSV uploads are stored in the `agent_uploads` PostgreSQL table when `DATABASE_URL` is set by Compose. The named volume `portfolio-postgres-data` persists PostgreSQL data across container restarts. Outside Compose, when `DATABASE_URL` is not configured, the existing filesystem upload storage remains in use.
+Note: The current Flask application does not yet use PostgreSQL for agent file storage. Existing agent uploads continue to use filesystem storage.
 
-## Configuration
+## Security
 
-Compose passes `GEMINI_API_KEY`, `GEMINI_MODEL`, `ALLOWED_ORIGINS`, and PostgreSQL settings through environment variables. Secrets are not copied into the Docker image. Keep `.env` untracked; commit only `.env.example`.
-
-## Image and container details
-
-- Python base image: `python:3.12-slim`.
-- PostgreSQL image: `postgres:17-alpine`.
-- The Python image uses a dependency-wheel build stage and runs as a non-root `app` user.
-- Both services have health checks; the app waits for PostgreSQL to become healthy.
-- The database is not exposed on the host by default.
-
-## Verify
-
-```bash
-docker compose config
-docker compose up --build -d
-docker compose ps
-```
-
-Then open `http://localhost:5000/api/health`. Upload a TXT, MD, or CSV file through the portfolio's Agent upload interface, restart the app with `docker compose restart app`, and confirm the file remains listed/readable. This checks that uploads are stored in PostgreSQL rather than only in the app container.
+Do not commit your actual .env file or API keys. Commit only .env.example.
